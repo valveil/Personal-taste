@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Blog Personal</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Helvetica', sans-serif;
+      background: #fdfdfd;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* Fondo con pétalos cayendo */
+    .petals {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    .petal {
+      position: absolute;
+      top: -10%;
+      width: 25px;
+      height: 25px;
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/5/5c/Sakura_petal.png');
+      background-size: cover;
+      opacity: 0.4;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+      }
+      100% {
+        transform: translateY(110vh) rotate(360deg);
+      }
+    }
+
+    /* Contenido minimalista */
+    .container {
+      max-width: 700px;
+      margin: 80px auto;
+      padding: 20px;
+      text-align: left;
+    }
+
+    h1 {
+      font-weight: 300;
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+    }
+
+    .entry {
+      margin-top: 40px;
+      padding: 20px 0;
+      border-top: 1px solid #eee;
+    }
+
+    .date {
+      font-size: 0.9rem;
+      color: #888;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="petals" id="petals"></div>
+
+  <div class="container">
+    <h1>Mi Diario Personal</h1>
+    <p>Bienvenido a mi espacio de reflexiones y pensamientos diarios.</p>
+
+    <div class="entry">
+      <div class="date">17 de noviembre, 2025</div>
+      <p>Aquí puedes comenzar a escribir tu primera reflexión. Mantén el tono personal, honesto y simple.</p>
+    </div>
+  </div>
+
+  <script>
+    // Crear pétalos de cerezo
+    const petalsContainer = document.getElementById('petals');
+    const numberOfPetals = 20;
+
+    for (let i = 0; i < numberOfPetals; i++) {
+      const petal = document.createElement('div');
+      petal.classList.add('petal');
+      petal.style.left = Math.random() * 100 + 'vw';
+      petal.style.animationDuration = 5 + Math.random() * 5 + 's';
+      petal.style.animationDelay = Math.random() * 5 + 's';
+      petalsContainer.appendChild(petal);
+    }
+  </script>
+</body>
+</html>
